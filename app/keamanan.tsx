@@ -1,24 +1,24 @@
 import { router } from "expo-router";
 import {
-    ChevronLeft,
-    History,
-    Key,
-    Laptop,
-    Lock,
-    LogOut,
-    Mail,
-    ShieldCheck,
-    Smartphone,
-    Tablet,
+  ChevronLeft,
+  History,
+  Key,
+  Laptop,
+  Lock,
+  LogOut,
+  Mail,
+  ShieldCheck,
+  Smartphone,
+  Tablet,
 } from "lucide-react-native";
 import React from "react";
 import {
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TouchableOpacity,
-    View,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -27,7 +27,6 @@ export default function SecurityScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* HEADER NAVIGATION */}
       <View style={styles.headerNav}>
         <TouchableOpacity onPress={() => router.back()}>
           <ChevronLeft size={28} color="#333" />
@@ -44,7 +43,6 @@ export default function SecurityScreen() {
           lanjut.
         </Text>
 
-        {/* UBAH KATA SANDI */}
         <View style={styles.card}>
           <View style={styles.iconCircleBlue}>
             <Key size={20} color="#0052CC" />
@@ -59,7 +57,6 @@ export default function SecurityScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* OTENTIKASI DUA FAKTOR (2FA) */}
         <View style={styles.card}>
           <View style={styles.rowBetween}>
             <View style={styles.iconCircleBlue}>
@@ -82,7 +79,6 @@ export default function SecurityScreen() {
           </View>
         </View>
 
-        {/* PERANGKAT TERHUBUNG */}
         <View style={styles.card}>
           <View style={styles.rowBetween}>
             <Text style={styles.sectionHeading}>Perangkat{"\n"}Terhubung</Text>
@@ -140,7 +136,6 @@ export default function SecurityScreen() {
           </View>
         </View>
 
-        {/* LOG AKTIVITAS */}
         <View style={styles.simpleCard}>
           <History size={20} color="#555" />
           <View style={{ flex: 1, marginLeft: 15 }}>
@@ -154,7 +149,6 @@ export default function SecurityScreen() {
           </View>
         </View>
 
-        {/* ENKRIPSI DATA */}
         <View style={styles.simpleCard}>
           <Lock size={20} color="#555" />
           <View style={{ flex: 1, marginLeft: 15 }}>
@@ -168,7 +162,6 @@ export default function SecurityScreen() {
           </View>
         </View>
 
-        {/* NOTIFIKASI LOGIN */}
         <View style={styles.simpleCard}>
           <Mail size={20} color="#555" />
           <View style={{ flex: 1, marginLeft: 15 }}>
@@ -182,7 +175,6 @@ export default function SecurityScreen() {
           </View>
         </View>
 
-        {/* HELP SECTION */}
         <View style={styles.helpCenter}>
           <Text style={styles.helpTitle}>Butuh Bantuan?</Text>
           <Text style={styles.helpSubtitle}>

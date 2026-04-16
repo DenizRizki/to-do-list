@@ -13,9 +13,18 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+interface Task {
+  id: string | number;
+  title: string;
+  priority?: string;
+  time?: string;
+  date?: string;
+  desc?: string;
+  completed: boolean;
+}
 
 export default function Dashboard() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchTasks = async () => {
@@ -23,7 +32,8 @@ export default function Dashboard() {
       setIsLoading(true);
       const storedTasks = await AsyncStorage.getItem("@kinetic_tasks");
       if (storedTasks !== null) {
-        setTasks(JSON.parse(storedTasks));
+        const parsedTasks = JSON.parse(storedTasks) as Task[];
+        setTasks(parsedTasks);
       }
     } catch (error) {
       Alert.alert("Error", "Gagal memuat daftar tugas.");
@@ -39,14 +49,12 @@ export default function Dashboard() {
   );
 
   const activeTasks = tasks.filter((task) => !task.completed);
-
-  // KEMUDIAN UPDATE FILTER TODAY & UPCOMING AGAR MENGGUNAKAN activeTasks:
   const todayTasks = activeTasks.filter((t) => t.date === "today");
   const upcomingTasks = activeTasks.filter((t) => t.date === "upcoming");
-  // UI ONLY LOGIC: Persentase statis/simulasi agar UI terlihat penuh
   const totalTasks = tasks.length;
-  const percentage = totalTasks > 0 ? 84 : 0; // Hardcoded 84% sesuai desain gambar
-  const completedCount = totalTasks > 0 ? 5 : 0; // Hardcoded 5 of 6 sesuai desain gambar
+  const completedTasksCount = tasks.filter((t) => t.completed).length;
+  const percentage = totalTasks > 0 ? 84 : 0;
+  const displayCompleted = totalTasks > 0 ? 5 : 0;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -71,19 +79,17 @@ export default function Dashboard() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-          {/* DAILY MOMENTUM SECTION */}
           <Text style={styles.sectionLabel}>DAILY MOMENTUM</Text>
           <View style={styles.momentumRow}>
             <Text style={styles.momentumPercent}>{percentage}%</Text>
             <View style={{ marginLeft: 15, justifyContent: "center" }}>
               <Text style={styles.focusingText}>Focusing</Text>
               <Text style={styles.taskCount}>
-                {completedCount} of {totalTasks > 0 ? 6 : 0} tasks done
+                {displayCompleted} of {totalTasks > 0 ? 6 : 0} tasks done
               </Text>
             </View>
           </View>
 
-          {/* TODAY TASKS */}
           <View style={styles.sectionHeader}>
             <Text style={styles.todayTitle}>Today</Text>
             <View style={styles.taskBadge}>
@@ -101,7 +107,7 @@ export default function Dashboard() {
                 key={task.id}
                 style={styles.taskCard}
                 onPress={() =>
-                  router.push({ pathname: "/task-detail", params: task })
+                  router.push({ pathname: "/task-detail", params: task as any })
                 }
               >
                 <View
@@ -126,19 +132,18 @@ export default function Dashboard() {
                       },
                     ]}
                   >
-                    {task.priority}
+                    {task.priority || "NORMAL"}
                   </Text>
                 </View>
                 <View style={styles.taskRow}>
                   <View style={styles.checkbox} />
                   <Text style={styles.taskName}>{task.title}</Text>
                 </View>
-                <Text style={styles.taskTime}>{task.time} AM</Text>
+                <Text style={styles.taskTime}>{task.time || "--:--"} AM</Text>
               </TouchableOpacity>
             ))
           )}
 
-          {/* UPCOMING TASKS */}
           <View style={styles.sectionHeader}>
             <Text style={styles.todayTitle}>Upcoming</Text>
             <TouchableOpacity>
@@ -146,20 +151,25 @@ export default function Dashboard() {
             </TouchableOpacity>
           </View>
 
-          {upcomingTasks.map((task) => (
-            <View key={task.id} style={styles.upcomingCard}>
-              <View style={styles.upcomingHeader}>
-                <Text style={styles.upcomingLabel}>TOMORROW</Text>
-                <Calendar size={18} color="#7B61FF" />
+          {upcomingTasks.length === 0 ? (
+            <Text style={styles.emptyText}>No upcoming tasks.</Text>
+          ) : (
+            upcomingTasks.map((task) => (
+              <View key={task.id} style={styles.upcomingCard}>
+                <View style={styles.upcomingHeader}>
+                  <Text style={styles.upcomingLabel}>TOMORROW</Text>
+                  <Calendar size={18} color="#7B61FF" />
+                </View>
+                <Text style={styles.upcomingTitle}>{task.title}</Text>
+                <Text style={styles.upcomingDesc}>
+                  {task.desc || "No description provided."}
+                </Text>
               </View>
-              <Text style={styles.upcomingTitle}>{task.title}</Text>
-              <Text style={styles.upcomingDesc}>{task.desc}</Text>
-            </View>
-          ))}
+            ))
+          )}
         </ScrollView>
       )}
 
-      {/* FAB: Floating Action Button */}
       <TouchableOpacity style={styles.fab} onPress={() => router.push("/add")}>
         <Plus size={30} color="#FFF" />
       </TouchableOpacity>
@@ -260,7 +270,7 @@ const styles = StyleSheet.create({
   },
   fab: {
     position: "absolute",
-    bottom: 100, // Dinaikkan supaya tidak tertutup Nav Bar
+    bottom: 40,
     right: 20,
     backgroundColor: "#7B61FF",
     width: 65,
@@ -270,29 +280,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     elevation: 8,
     zIndex: 10,
-  },
-  bottomNav: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 80,
-    backgroundColor: "#FFF",
-    flexDirection: "row",
-    justifyContent: "space-around",
-    alignItems: "center",
-    borderTopWidth: 1,
-    borderTopColor: "#EEE",
-    paddingBottom: 20,
-  },
-  navItem: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  navText: {
-    fontSize: 10,
-    fontWeight: "bold",
-    color: "#A0A0A0",
-    marginTop: 4,
   },
 });

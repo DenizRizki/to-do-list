@@ -1,28 +1,27 @@
 import { router } from "expo-router";
 import {
-    ChevronLeft,
-    ChevronRight,
-    Globe,
-    Info,
-    Palette,
-    ShieldCheck,
-    User,
+  ChevronLeft,
+  ChevronRight,
+  Globe,
+  Info,
+  Palette,
+  ShieldCheck,
+  User,
 } from "lucide-react-native";
 import React from "react";
 import {
-    Image,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SettingsScreen() {
   return (
     <SafeAreaView style={styles.container}>
-      {/* HEADER */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
           <ChevronLeft size={28} color="#333" />
@@ -40,7 +39,6 @@ export default function SettingsScreen() {
           preferences, and localized experience within the digital atelier.
         </Text>
 
-        {/* SECTION AKUN */}
         <View style={styles.sectionCard}>
           <View style={styles.sectionHeader}>
             <View style={styles.iconCircleBlue}>
@@ -67,7 +65,6 @@ export default function SettingsScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* SECTION TAMPILAN */}
         <View style={styles.sectionCard}>
           <View style={styles.sectionHeader}>
             <View style={styles.iconCircleBlue}>
@@ -99,7 +96,6 @@ export default function SettingsScreen() {
           </View>
         </View>
 
-        {/* BAHASA */}
         <View style={styles.simpleCard}>
           <View style={styles.iconCircleBlue}>
             <Globe size={20} color="#0052CC" />
@@ -113,7 +109,6 @@ export default function SettingsScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* TENTANG APLIKASI */}
         <TouchableOpacity style={styles.simpleCard}>
           <View style={styles.iconCircleGray}>
             <Info size={20} color="#555" />
@@ -125,7 +120,6 @@ export default function SettingsScreen() {
           <ChevronRight size={18} color="#CCC" />
         </TouchableOpacity>
 
-        {/* FOOTER LOGO */}
         <View style={styles.footer}>
           <Text style={styles.footerBrand}>SmartNote</Text>
           <Text style={styles.footerTagline}>

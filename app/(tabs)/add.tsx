@@ -22,13 +22,9 @@ export default function AddTaskScreen() {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [priority, setPriority] = useState("STEADY PACE");
-
-  // State untuk tanggal yang dipilih (Format: YYYY-MM-DD)
   const [selectedDate, setSelectedDate] = useState(
     new Date().toISOString().split("T")[0],
   );
-
-  // Logika untuk men-generate list tanggal (14 hari ke depan)
   const calendarDays = useMemo(() => {
     const days = [];
     for (let i = 0; i < 14; i++) {
@@ -46,7 +42,7 @@ export default function AddTaskScreen() {
 
   const handleSaveTask = async () => {
     if (!title.trim()) {
-      Alert.alert("Oops!", "Objective / Judul task wajib diisi ya bro.");
+      Alert.alert("Oops!", "Objective / Judul task wajib diisi ya bro");
       return;
     }
 
@@ -56,9 +52,8 @@ export default function AddTaskScreen() {
       id: Date.now().toString(),
       title,
       desc: desc || "No description provided.",
-      // Jika yang dipilih adalah hari ini, simpan sebagai 'today', jika tidak 'upcoming'
       date: selectedDate === todayStr ? "today" : "upcoming",
-      actualDate: selectedDate, // Simpan tanggal aslinya untuk sorting nanti
+      actualDate: selectedDate,
       priority,
       time: new Date().toLocaleTimeString([], {
         hour: "2-digit",
@@ -113,7 +108,6 @@ export default function AddTaskScreen() {
           onChangeText={setDesc}
         />
 
-        {/* DYNAMIC TIMELINE UI */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <View style={styles.iconBox}>
@@ -157,7 +151,6 @@ export default function AddTaskScreen() {
           </ScrollView>
         </View>
 
-        {/* INTENSITY UI */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <View style={[styles.iconBox, { backgroundColor: "#FFD1E3" }]}>
@@ -220,7 +213,6 @@ export default function AddTaskScreen() {
 }
 
 const styles = StyleSheet.create({
-  // ... (Gunakan style lama kamu, tambahkan item di bawah ini)
   container: { flex: 1, backgroundColor: "#F8F9FD" },
   header: {
     flexDirection: "row",

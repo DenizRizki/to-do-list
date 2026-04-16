@@ -31,7 +31,6 @@ export default function ProfileScreen() {
         <View style={styles.header}>
           <View style={styles.imageWrapper}>
             <Image
-              // Ganti baris import/require gambar di index.tsx menjadi:
               source={require("../../assets/images/alex.png")}
               style={styles.avatar}
             />

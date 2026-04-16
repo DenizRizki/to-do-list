@@ -1,20 +1,20 @@
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import {
-    Camera,
-    CheckCircle2,
-    ChevronLeft,
-    Globe,
-    Palette,
+  Camera,
+  CheckCircle2,
+  ChevronLeft,
+  Globe,
+  Palette,
 } from "lucide-react-native";
 import React from "react";
 import {
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -27,7 +27,6 @@ export default function EditProfile() {
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Edit Profile</Text>
         <Image
-          // Ganti baris import/require gambar di index.tsx menjadi:
           source={require("../assets/images/alex.png")}
           style={styles.smallHeaderAvatar}
         />

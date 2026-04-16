@@ -5,7 +5,7 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerShown: false, // Menghilangkan header bawaan sistem
+        headerShown: false,
         tabBarActiveTintColor: "#7B61FF",
         tabBarStyle: {
           height: 70,
@@ -29,7 +29,6 @@ export default function TabLayout() {
         }}
       />
 
-      {/* Tab ARCHIVE (Menggantikan Explore) */}
       <Tabs.Screen
         name="archive"
         options={{
@@ -38,35 +37,31 @@ export default function TabLayout() {
         }}
       />
 
-      {/* Tab ARCHIVE (Menggantikan Explore) */}
       <Tabs.Screen
         name="explore"
         options={{
-          href: null, // Ini yang membuat tab 'Add' tidak muncul di bawah
+          href: null,
         }}
       />
 
-      {/* Tab ADD (Disembunyikan dari Bottom Bar) */}
       <Tabs.Screen
         name="add"
         options={{
-          href: null, // Ini yang membuat tab 'Add' tidak muncul di bawah
+          href: null,
         }}
       />
 
-      {/* Tab ADD (Disembunyikan dari Bottom Bar) */}
       <Tabs.Screen
         name="settings"
         options={{
-          href: null, // Ini yang membuat tab 'Add' tidak muncul di bawah
+          href: null,
         }}
       />
 
-      {/* Tab ADD (Disembunyikan dari Bottom Bar) */}
       <Tabs.Screen
         name="keamanan"
         options={{
-          href: null, // Ini yang membuat tab 'Add' tidak muncul di bawah
+          href: null,
         }}
       />
 
